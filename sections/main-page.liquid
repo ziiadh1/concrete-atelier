@@ -1,0 +1,26 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container container--narrow">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "main-page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

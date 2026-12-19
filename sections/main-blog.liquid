@@ -1,0 +1,62 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <h1>{{ blog.title | escape }}</h1>
+    {%- if blog.articles.size == 0 -%}
+      <div class="empty-state">
+        <p class="h3">{{ 'blogs.empty' | t }}</p>
+      </div>
+    {%- else -%}
+      {%- paginate blog.articles by section.settings.posts_per_page -%}
+        <div class="grid grid--3">
+          {%- for article in blog.articles -%}
+            <article class="product-card">
+              {%- if article.image -%}
+                <a class="product-card__media" href="{{ article.url }}" aria-label="{{ article.title | escape }}">
+                  {{
+                    article.image
+                    | image_url: width: 800
+                    | image_tag:
+                      widths: '300,500,800',
+                      sizes: '(min-width: 990px) 33vw, 100vw',
+                      loading: 'lazy',
+                      alt: article.image.alt | default: article.title
+                  }}
+                </a>
+              {%- endif -%}
+              <div class="product-card__body">
+                <p class="product-card__vendor">{{ article.published_at | date: '%d %b %Y' }}</p>
+                <p class="product-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></p>
+                {%- if section.settings.show_excerpt -%}
+                  <p class="small" style="opacity:.75;">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "section",
+  "class": "main-blog",
+  "settings": [
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true },
+    { "type": "range", "id": "posts_per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 9 },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

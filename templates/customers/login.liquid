@@ -1,0 +1,22 @@
+<div class="section scheme-1">
+  <div class="container container--narrow">
+    <h1>{{ 'customer.login.title' | t }}</h1>
+
+    {%- form 'customer_login', novalidate: 'novalidate', class: 'stack' -%}
+      {%- if form.errors -%}
+        <p class="field__error" role="alert">{{ 'customer.login.error' | t }}</p>
+      {%- endif -%}
+      <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+      <input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" required>
+      {%- if form.password_needed -%}
+        <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+        <input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+      {%- endif -%}
+      <button type="submit" class="button button--full">{{ 'customer.login.sign_in' | t }}</button>
+    {%- endform -%}
+
+    <p class="small" style="margin-block-start:1rem;">
+      <a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
+    </p>
+  </div>
+</div>

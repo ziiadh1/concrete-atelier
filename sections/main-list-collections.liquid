@@ -1,0 +1,45 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <h1>{{ 'collections.all_title' | t }}</h1>
+    {%- paginate collections by 24 -%}
+      <div class="grid grid--3">
+        {%- for collection in collections -%}
+          <a class="collection-tile" href="{{ collection.url }}">
+            {%- if collection.featured_image -%}
+              {{
+                collection.featured_image
+                | image_url: width: 800
+                | image_tag: widths: '300,500,800', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: collection.title
+              }}
+            {%- endif -%}
+            <span class="collection-tile__label">
+              {{ collection.title | escape }}
+              {% render 'icon', name: 'arrow-right', size: 16 %}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "section",
+  "class": "main-list-collections",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

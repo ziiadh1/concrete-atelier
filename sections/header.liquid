@@ -1,0 +1,158 @@
+{%- liquid
+  assign logo_text = settings.logo_text | default: shop.name
+  assign cart_drawer = false
+  if settings.cart_type == 'drawer'
+    assign cart_drawer = true
+  endif
+-%}
+<header
+  class="header scheme-{{ section.settings.color_scheme }}{% if section.settings.transparent_on_home and request.page_type == 'index' %} header--transparent{% endif %}{% unless section.settings.sticky %} header--static{% endunless %}"
+  data-header
+>
+  <div class="header__inner">
+    <div class="header__left">
+      <button
+        type="button"
+        class="header__action header__burger"
+        data-drawer-open="MenuDrawer"
+        aria-controls="MenuDrawer"
+        aria-expanded="false"
+      >
+        {% render 'icon', name: 'menu' %}
+        <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+      </button>
+
+      <nav class="header__nav header__nav--desktop" aria-label="{{ 'accessibility.primary_navigation' | t }}">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <p class="header__logo">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 400
+            | image_tag:
+              widths: '120,200,300,400',
+              sizes: '(min-width: 990px) 240px, 160px',
+              alt: shop.name,
+              class: 'header__logo-image',
+              loading: 'eager',
+              fetchpriority: 'high'
+          }}
+        {%- else -%}
+          {{ logo_text | escape }}
+        {%- endif -%}
+      </a>
+    </p>
+
+    <div class="header__actions">
+      {%- if section.settings.show_search -%}
+        <button type="button" class="header__action" data-drawer-open="SearchDrawer" aria-controls="SearchDrawer" aria-expanded="false">
+          {% render 'icon', name: 'search' %}
+          <span class="visually-hidden">{{ 'general.search.search' | t }}</span>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_account -%}
+        <a class="header__action header__action--account" href="{{ routes.account_url }}">
+          {% render 'icon', name: 'user' %}
+          <span class="visually-hidden">{{ 'customer.account.title' | t }}</span>
+        </a>
+      {%- endif -%}
+
+      {%- if cart_drawer -%}
+        <button type="button" class="header__action" data-drawer-open="CartDrawer" aria-controls="CartDrawer" aria-expanded="false">
+          {% render 'icon', name: 'cart' %}
+          <span class="header__count" data-cart-count aria-live="polite">{{ cart.item_count }}</span>
+          <span class="visually-hidden">{{ 'sections.header.cart' | t }}</span>
+        </button>
+      {%- else -%}
+        <a class="header__action" href="{{ routes.cart_url }}">
+          {% render 'icon', name: 'cart' %}
+          <span class="header__count" data-cart-count aria-live="polite">{{ cart.item_count }}</span>
+          <span class="visually-hidden">{{ 'sections.header.cart' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<theme-drawer id="MenuDrawer" class="drawer drawer--start" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}" hidden>
+  <button type="button" class="drawer__overlay" data-drawer-overlay tabindex="-1" aria-hidden="true"></button>
+  <div class="drawer__panel" data-drawer-panel>
+    <div class="drawer__header">
+      <p class="drawer__title">{{ 'sections.header.menu' | t }}</p>
+      <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" data-drawer-autofocus>
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <div class="drawer__body">
+      <nav aria-label="{{ 'accessibility.primary_navigation' | t }}">
+        <ul class="footer__list">
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      {%- if section.settings.secondary_menu != blank -%}
+        <nav aria-label="{{ 'accessibility.secondary_navigation' | t }}" style="margin-block-start: 1.5rem;">
+          <ul class="footer__list">
+            {%- for link in section.settings.secondary_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      <p style="margin-block-start: 1.5rem;">
+        <a class="button button--secondary button--full" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a>
+      </p>
+    </div>
+  </div>
+</theme-drawer>
+
+<theme-drawer id="SearchDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}" hidden>
+  <button type="button" class="drawer__overlay" data-drawer-overlay tabindex="-1" aria-hidden="true"></button>
+  <div class="drawer__panel" data-drawer-panel>
+    <div class="drawer__header">
+      <p class="drawer__title">{{ 'general.search.search' | t }}</p>
+      <button type="button" class="drawer__close" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" data-drawer-autofocus>
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <div class="drawer__body">
+      {% render 'predictive-search-form' %}
+    </div>
+  </div>
+</theme-drawer>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "header-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "link_list", "id": "secondary_menu", "label": "Secondary menu (mobile drawer)" },
+    { "type": "checkbox", "id": "sticky", "label": "Stick to the top while scrolling", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account link", "default": true },
+    { "type": "checkbox", "id": "transparent_on_home", "label": "Transparent over the home page hero", "default": false }
+  ]
+}
+{% endschema %}

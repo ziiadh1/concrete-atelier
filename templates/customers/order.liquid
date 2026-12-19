@@ -1,0 +1,43 @@
+<div class="section scheme-1">
+  <div class="container container--narrow">
+    <p class="eyebrow">{{ order.created_at | date: '%d %b %Y' }}</p>
+    <h1>{{ order.name }}</h1>
+    <p class="small">{{ 'customer.orders.status' | t }}: {{ order.financial_status_label }} / {{ order.fulfillment_status_label }}</p>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'sections.cart.product' | t }}</th>
+          <th scope="col">{{ 'sections.cart.quantity' | t }}</th>
+          <th scope="col">{{ 'sections.cart.total' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>
+              <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+              {%- if line_item.selling_plan_allocation -%}
+                <p class="small">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>
+              {%- endif -%}
+            </td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+
+    <div class="cart-totals" style="margin-block-start:1.5rem;max-width:22rem;margin-inline-start:auto;">
+      <div class="cart-totals__row"><span>{{ 'sections.cart.subtotal' | t }}</span><span>{{ order.subtotal_price | money }}</span></div>
+      <div class="cart-totals__row"><span>{{ 'customer.orders.shipping' | t }}</span><span>{{ order.shipping_price | money }}</span></div>
+      <div class="cart-totals__row cart-totals__row--total"><span>{{ 'customer.orders.total' | t }}</span><span>{{ order.total_price | money }}</span></div>
+    </div>
+
+    <p style="margin-block-start:2rem;">
+      <a href="{{ order.customer_url }}">{{ 'customer.orders.view' | t }}</a>
+      &middot;
+      <a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
+    </p>
+  </div>
+</div>

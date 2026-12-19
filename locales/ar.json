@@ -1,0 +1,213 @@
+{
+  "accessibility": {
+    "breadcrumbs": "مسار التنقل",
+    "close": "إغلاق",
+    "primary_navigation": "القائمة الرئيسية",
+    "refresh_page": "تغيّرت الصفحة. حدّثها لرؤية التحديثات.",
+    "secondary_navigation": "قائمة ثانوية",
+    "skip_to_content": "تخطَّ إلى المحتوى"
+  },
+  "blogs": {
+    "comments": {
+      "email": "البريد الإلكتروني",
+      "error": "راجع البيانات وحاول مرة أخرى.",
+      "message": "التعليق",
+      "name": "الاسم",
+      "submit": "أرسل التعليق",
+      "success": "شكرًا. تعليقك في انتظار الموافقة.",
+      "title": "التعليقات"
+    },
+    "empty": "لا يوجد شيء منشور بعد."
+  },
+  "collections": {
+    "all_title": "الأقسام",
+    "continue": "تابع التسوق",
+    "count": "{{ count }} منتج",
+    "empty": "لا يوجد شيء هنا بعد.",
+    "filters": {
+      "clear": "إزالة الكل",
+      "from": "من",
+      "title": "تصفية",
+      "to": "إلى"
+    },
+    "sort": {
+      "label": "ترتيب حسب"
+    }
+  },
+  "contact": {
+    "email": "البريد الإلكتروني",
+    "error": "راجع البيانات وحاول مرة أخرى.",
+    "message": "الرسالة",
+    "name": "الاسم",
+    "phone": "الهاتف",
+    "submit": "إرسال",
+    "success": "شكرًا. هنرد عليك في خلال يوم عمل."
+  },
+  "customer": {
+    "account": {
+      "addresses": "العناوين",
+      "details": "بياناتك",
+      "log_out": "تسجيل الخروج",
+      "return": "رجوع إلى الحساب",
+      "title": "الحساب"
+    },
+    "activate": {
+      "confirm": "تأكيد كلمة المرور",
+      "decline": "رفض الدعوة",
+      "submit": "تفعيل الحساب",
+      "title": "فعّل حسابك"
+    },
+    "addresses": {
+      "add": "إضافة عنوان",
+      "address1": "العنوان",
+      "city": "المدينة",
+      "default": "العنوان الافتراضي",
+      "other": "عنوان",
+      "phone": "الهاتف",
+      "set_default": "اجعله افتراضيًا",
+      "title": "العناوين",
+      "update": "حفظ"
+    },
+    "login": {
+      "create": "إنشاء حساب",
+      "email": "البريد الإلكتروني",
+      "error": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "password": "كلمة المرور",
+      "sign_in": "تسجيل الدخول",
+      "title": "تسجيل الدخول"
+    },
+    "orders": {
+      "date": "التاريخ",
+      "none": "لا توجد طلبات بعد.",
+      "order": "الطلب",
+      "shipping": "الشحن",
+      "status": "الحالة",
+      "title": "سجل الطلبات",
+      "total": "الإجمالي",
+      "view": "عرض الطلب"
+    },
+    "register": {
+      "first_name": "الاسم الأول",
+      "have_account": "عندك حساب؟ سجّل الدخول",
+      "last_name": "اسم العائلة",
+      "submit": "إنشاء الحساب",
+      "title": "إنشاء حساب"
+    },
+    "reset": {
+      "confirm": "تأكيد كلمة المرور",
+      "submit": "إعادة تعيين كلمة المرور",
+      "title": "إعادة تعيين كلمة المرور"
+    }
+  },
+  "general": {
+    "404": {
+      "cta": "تسوق كل المنتجات",
+      "subtext": "الصفحة اللي بتدور عليها مش موجودة، أو ما كانتش موجودة أصلًا.",
+      "title": "الصفحة غير موجودة"
+    },
+    "breadcrumbs": {
+      "home": "الرئيسية"
+    },
+    "meta": {
+      "page": "صفحة {{ page }}"
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "next": "الصفحة التالية",
+      "previous": "الصفحة السابقة"
+    },
+    "password_page": {
+      "error": "كلمة المرور غير صحيحة.",
+      "label": "كلمة المرور",
+      "login": "دخول",
+      "opening_soon": "قريبًا"
+    },
+    "search": {
+      "articles": "المجلة",
+      "hint": "ابدأ الكتابة لعرض النتائج.",
+      "label": "بتدور على إيه؟",
+      "no_results": "لا توجد نتائج لـ «{{ terms }}».",
+      "pages": "الصفحات",
+      "placeholder": "بحث",
+      "products": "المنتجات",
+      "results_for": "{{ count }} نتيجة لـ «{{ terms }}»",
+      "search": "بحث",
+      "title": "بحث",
+      "view_all": "عرض كل النتائج"
+    },
+    "social": {
+      "instagram": "إنستجرام",
+      "tiktok": "تيك توك",
+      "x": "إكس",
+      "youtube": "يوتيوب"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "expired": "انتهت صلاحية بطاقة الهدايا.",
+      "redeem": "استخدم الكود عند الدفع.",
+      "remaining_html": "الرصيد المتبقي: {{ balance }}",
+      "shop_link": "ابدأ التسوق",
+      "subtext": "بطاقة هدايا من الاستوديو."
+    },
+    "title": "بطاقة هدايا"
+  },
+  "localization": {
+    "language": "اللغة"
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "placeholder": "you@email.com",
+    "submit": "اشترك",
+    "success": "أنت على القائمة."
+  },
+  "onboarding": {
+    "product_title": "منتج تجريبي"
+  },
+  "products": {
+    "price": {
+      "from": "يبدأ من {{ price }}",
+      "regular": "السعر الأصلي"
+    },
+    "product": {
+      "add_to_cart": "أضف إلى السلة",
+      "choose_options": "اختر المقاس",
+      "email": "بريد",
+      "on_sale": "تخفيض",
+      "quantity": "الكمية",
+      "quick_add": "إضافة سريعة",
+      "share": "مشاركة",
+      "sold_out": "نفدت الكمية",
+      "unavailable": "غير متاح"
+    }
+  },
+  "sections": {
+    "announcement": {
+      "label": "إعلان"
+    },
+    "cart": {
+      "checkout": "إتمام الشراء",
+      "continue": "تابع التسوق",
+      "decrease": "تقليل الكمية",
+      "empty": "سلتك فاضية",
+      "empty_hint": "لسه مفيش حاجة فيها.",
+      "free_shipping_remaining": "باقي {{ amount }} للتوصيل المجاني",
+      "free_shipping_unlocked": "التوصيل المجاني متاح",
+      "increase": "زيادة الكمية",
+      "note": "ملاحظة على الطلب",
+      "product": "المنتج",
+      "quantity": "الكمية",
+      "remove": "إزالة",
+      "subtotal": "الإجمالي الفرعي",
+      "taxes_note": "الضرائب والتوصيل تُحسب عند الدفع.",
+      "title": "السلة",
+      "total": "الإجمالي",
+      "update": "تحديث السلة",
+      "view_cart": "عرض السلة"
+    },
+    "header": {
+      "cart": "السلة",
+      "menu": "القائمة"
+    }
+  }
+}

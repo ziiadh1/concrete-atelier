@@ -1,0 +1,35 @@
+{%- liquid
+  assign tag = block.settings.tag | default: 'h2'
+-%}
+<{{ tag }} class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</{{ tag }}>
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "New season" },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "h1" },
+        { "value": "h2", "label": "h2" },
+        { "value": "h3", "label": "h3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "h1", "label": "Extra large" },
+        { "value": "h2", "label": "Large" },
+        { "value": "h3", "label": "Medium" }
+      ],
+      "default": "h1"
+    }
+  ]
+}
+{% endschema %}

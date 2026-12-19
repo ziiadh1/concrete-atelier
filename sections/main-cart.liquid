@@ -1,0 +1,110 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <h1>{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <p class="h3">{{ 'sections.cart.empty' | t }}</p>
+        <p class="small">{{ 'sections.cart.empty_hint' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'sections.cart.continue' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-page">
+        <table class="table cart-page__table">
+          <caption class="visually-hidden">{{ 'sections.cart.title' | t }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'sections.cart.product' | t }}</th>
+              <th scope="col">{{ 'sections.cart.quantity' | t }}</th>
+              <th scope="col">{{ 'sections.cart.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr data-cart-line="{{ item.key }}">
+                <td>
+                  <div class="cluster" style="align-items:flex-start;">
+                    {%- if item.image -%}
+                      {{
+                        item.image
+                        | image_url: width: 160
+                        | image_tag: width: 72, height: 90, loading: 'lazy', alt: item.title, style: 'border-radius:2px;'
+                      }}
+                    {%- endif -%}
+                    <div>
+                      <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                      {%- unless item.product.has_only_default_variant -%}
+                        <p class="small" style="opacity:.7;margin:0;">{{ item.variant.title | escape }}</p>
+                      {%- endunless -%}
+                      <p class="small" style="margin:.35rem 0 0;">
+                        <a class="button--link" href="{{ item.url_to_remove }}">{{ 'sections.cart.remove' | t }}</a>
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="quantity">
+                    <button type="button" data-quantity-button="-1" aria-label="{{ 'sections.cart.decrease' | t }}">{% render 'icon', name: 'minus', size: 14 %}</button>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      inputmode="numeric"
+                      data-cart-quantity
+                      aria-label="{{ 'sections.cart.quantity' | t }}"
+                    >
+                    <button type="button" data-quantity-button="1" aria-label="{{ 'sections.cart.increase' | t }}">{% render 'icon', name: 'plus', size: 14 %}</button>
+                  </div>
+                </td>
+                <td>
+                  {%- if item.original_line_price != item.final_line_price -%}
+                    <s class="price__compare">{{ item.original_line_price | money }}</s>
+                    {{ item.final_line_price | money }}
+                  {%- else -%}
+                    {{ item.final_line_price | money }}
+                  {%- endif -%}
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        {%- if settings.cart_show_note -%}
+          <label class="field__label" for="CartNote">{{ 'sections.cart.note' | t }}</label>
+          <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+        {%- endif -%}
+
+        <div class="cart-totals" style="margin-block-start:1.5rem;max-width:24rem;margin-inline-start:auto;">
+          <div class="cart-totals__row cart-totals__row--total">
+            <span>{{ 'sections.cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="small" style="opacity:.7;">{{ 'sections.cart.taxes_note' | t }}</p>
+          <button type="submit" name="update" class="button button--secondary button--full">{{ 'sections.cart.update' | t }}</button>
+          <button type="submit" name="checkout" class="button button--full">{{ 'sections.cart.checkout' | t }}</button>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "main-cart",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

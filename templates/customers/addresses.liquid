@@ -1,0 +1,43 @@
+<div class="section scheme-1">
+  <div class="container container--narrow">
+    <h1>{{ 'customer.addresses.title' | t }}</h1>
+    <p><a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a></p>
+
+    {%- for address in customer.addresses -%}
+      <div class="product__block">
+        <p class="field__label">
+          {%- if address == customer.default_address -%}
+            {{ 'customer.addresses.default' | t }}
+          {%- else -%}
+            {{ 'customer.addresses.other' | t }}
+          {%- endif -%}
+        </p>
+        <div class="rte small">{{ address | format_address }}</div>
+        {%- form 'customer_address', address -%}
+          <label class="field__label" for="AddressLine1-{{ address.id }}">{{ 'customer.addresses.address1' | t }}</label>
+          <input id="AddressLine1-{{ address.id }}" type="text" name="address[address1]" value="{{ address.address1 }}">
+          <label class="field__label" for="AddressCity-{{ address.id }}">{{ 'customer.addresses.city' | t }}</label>
+          <input id="AddressCity-{{ address.id }}" type="text" name="address[city]" value="{{ address.city }}">
+          <label class="field__label" for="AddressPhone-{{ address.id }}">{{ 'customer.addresses.phone' | t }}</label>
+          <input id="AddressPhone-{{ address.id }}" type="tel" name="address[phone]" value="{{ address.phone }}">
+          <button type="submit" class="button button--secondary">{{ 'customer.addresses.update' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endfor -%}
+
+    <h2 class="h3" style="margin-block-start:2rem;">{{ 'customer.addresses.add' | t }}</h2>
+    {%- form 'customer_address', customer.new_address, class: 'stack' -%}
+      <label class="field__label" for="NewAddress1">{{ 'customer.addresses.address1' | t }}</label>
+      <input id="NewAddress1" type="text" name="address[address1]">
+      <label class="field__label" for="NewAddressCity">{{ 'customer.addresses.city' | t }}</label>
+      <input id="NewAddressCity" type="text" name="address[city]">
+      <label class="field__label" for="NewAddressPhone">{{ 'customer.addresses.phone' | t }}</label>
+      <input id="NewAddressPhone" type="tel" name="address[phone]">
+      <label class="checkbox">
+        <input type="checkbox" name="address[default]" value="1">
+        {{ 'customer.addresses.set_default' | t }}
+      </label>
+      <button type="submit" class="button">{{ 'customer.addresses.add' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>

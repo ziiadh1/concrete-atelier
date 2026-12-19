@@ -1,0 +1,56 @@
+{%- comment -%}
+  Rendered by the predictive search endpoint (?section_id=predictive-search).
+  The markup inside [data-predictive-results] replaces the live results container.
+{%- endcomment -%}
+<div data-predictive-results>
+  {%- if predictive_search.performed -%}
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <p class="field__label">{{ 'general.search.products' | t }}</p>
+      <ul class="footer__list" role="list">
+        {%- for product in predictive_search.resources.products -%}
+          <li>
+            <a href="{{ product.url }}" style="display: flex; gap: .75rem; align-items: center;">
+              {%- if product.featured_media -%}
+                {{
+                  product.featured_media
+                  | image_url: width: 120
+                  | image_tag: width: 56, height: 70, loading: 'lazy', alt: product.title, style: 'width:3.5rem;height:auto;border-radius:2px;'
+                }}
+              {%- endif -%}
+              <span>
+                <span style="display:block;">{{ product.title | escape }}</span>
+                <span class="small" style="opacity:.7;">{{ product.price | money }}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if settings.predictive_search_show_pages -%}
+      {%- if predictive_search.resources.pages.size > 0 -%}
+        <p class="field__label" style="margin-block-start:1rem;">{{ 'general.search.pages' | t }}</p>
+        <ul class="footer__list" role="list">
+          {%- for page in predictive_search.resources.pages -%}
+            <li><a href="{{ page.url }}">{{ page.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if predictive_search.resources.articles.size > 0 -%}
+        <p class="field__label" style="margin-block-start:1rem;">{{ 'general.search.articles' | t }}</p>
+        <ul class="footer__list" role="list">
+          {%- for article in predictive_search.resources.articles -%}
+            <li><a href="{{ article.url }}">{{ article.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if predictive_search.resources.products.size == 0 and predictive_search.resources.pages.size == 0 and predictive_search.resources.articles.size == 0 -%}
+      <p class="small">{{ 'general.search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+    <p style="margin-block-start:1.25rem;">
+      <a class="button button--secondary button--full" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">
+        {{ 'general.search.view_all' | t }}
+      </a>
+    </p>
+  {%- endif -%}
+</div>

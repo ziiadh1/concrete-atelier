@@ -1,0 +1,412 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Concrete",
+    "theme_version": "1.1.0",
+    "theme_author": "Alaa Mohamed",
+    "theme_documentation_url": "https://concrete-atelier.surge.sh",
+    "theme_support_url": "https://concrete-atelier.surge.sh"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "scheme_1_background",
+        "label": "Paper background",
+        "default": "#F2EFE8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_1_text",
+        "label": "Paper text",
+        "default": "#12100E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_1_accent",
+        "label": "Paper accent",
+        "default": "#12100E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_1_border",
+        "label": "Paper border",
+        "default": "#D5CFC2"
+      },
+      {
+        "type": "color",
+        "id": "scheme_1_button_background",
+        "label": "Paper button",
+        "default": "#12100E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_1_button_text",
+        "label": "Paper button text",
+        "default": "#F2EFE8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_background",
+        "label": "Ink background",
+        "default": "#12100E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_text",
+        "label": "Ink text",
+        "default": "#F2EFE8"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_accent",
+        "label": "Ink accent",
+        "default": "#D8FF3E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_border",
+        "label": "Ink border",
+        "default": "#37332C"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_button_background",
+        "label": "Ink button",
+        "default": "#D8FF3E"
+      },
+      {
+        "type": "color",
+        "id": "scheme_2_button_text",
+        "label": "Ink button text",
+        "default": "#12100E"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price",
+        "default": "#C1440E"
+      },
+      {
+        "type": "color",
+        "id": "color_sold_out",
+        "label": "Sold out",
+        "default": "#6B6459"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_uppercase",
+        "label": "Uppercase headings",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "heading_tracking",
+        "label": "Heading letter spacing",
+        "min": -4,
+        "max": 4,
+        "step": 1,
+        "unit": "px",
+        "default": -2
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Body scale",
+        "min": 90,
+        "max": 115,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1100,
+        "max": 1700,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "section_gap",
+        "label": "Section spacing",
+        "min": 32,
+        "max": 120,
+        "step": 8,
+        "unit": "px",
+        "default": 64
+      },
+      {
+        "type": "range",
+        "id": "grid_gap",
+        "label": "Grid gap",
+        "min": 8,
+        "max": 40,
+        "step": 4,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "corner_radius",
+        "label": "Corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Reveal sections on scroll",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image ratio",
+        "default": "portrait",
+        "options": [
+          {
+            "value": "portrait",
+            "label": "Portrait"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "landscape",
+            "label": "Landscape"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_second_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_swatches",
+        "label": "Show colour swatches from variant images",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Show quick add",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "card_text_alignment",
+        "label": "Text alignment",
+        "default": "start",
+        "options": [
+          {
+            "value": "start",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Show order note",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_free_shipping_bar",
+        "label": "Show free shipping bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free shipping threshold, in cents",
+        "default": 10000
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search_enabled",
+        "label": "Enable predictive search",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "predictive_search_limit",
+        "label": "Predictive results",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "checkbox",
+        "id": "predictive_search_show_pages",
+        "label": "Include pages and articles",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Store facts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used in structured data and the product page. Keep these in step with the store's published policies."
+      },
+      {
+        "type": "number",
+        "id": "returns_window_days",
+        "label": "Return window, days",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "flat_shipping_rate",
+        "label": "Flat shipping rate",
+        "default": 8
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping over",
+        "default": 100
+      },
+      {
+        "type": "text",
+        "id": "shipping_country",
+        "label": "Ships to country code",
+        "default": "US"
+      }
+    ]
+  },
+  {
+    "name": "Logo and favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo text",
+        "default": "Concrete Atelier"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_x",
+        "label": "X"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  }
+]

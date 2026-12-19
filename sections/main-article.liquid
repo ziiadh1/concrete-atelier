@@ -1,0 +1,64 @@
+<article class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container container--narrow">
+    <p class="eyebrow">{{ article.published_at | date: '%d %b %Y' }}{% if article.author != blank %} &middot; {{ article.author | escape }}{% endif %}</p>
+    <h1>{{ article.title | escape }}</h1>
+    {%- if article.image -%}
+      <div class="rte-media" style="margin-block:1.5rem;">
+        {{
+          article.image
+          | image_url: width: 1400
+          | image_tag: widths: '600,900,1400', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', alt: article.image.alt | default: article.title
+        }}
+      </div>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="stack" style="margin-block-start:2.5rem;">
+        <h2 class="h3">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- for comment in article.comments -%}
+          <div class="product__block">
+            <p class="small" style="opacity:.7;">{{ comment.author }} &middot; {{ comment.created_at | date: '%d %b %Y' }}</p>
+            <div class="rte">{{ comment.content }}</div>
+          </div>
+        {%- endfor -%}
+
+        {%- form 'new_comment', article, class: 'stack' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="small" role="status">{{ 'blogs.comments.success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="field__error" role="alert">{{ 'blogs.comments.error' | t }}</p>
+          {%- endif -%}
+          <label class="field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+          <input id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required>
+          <label class="field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+          <input id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required>
+          <label class="field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+          <textarea id="CommentBody" name="comment[body]" rows="4" required>{{ form.body }}</textarea>
+          <button type="submit" class="button">{{ 'blogs.comments.submit' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "main-article",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

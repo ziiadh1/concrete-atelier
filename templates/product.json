@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "materials": {
+          "type": "metafield",
+          "settings": {
+            "metafield": "custom.materials",
+            "label": "Materials"
+          }
+        },
+        "fit": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Fit and sizing",
+            "content": "<p>True to size. Size up for an oversized fit.</p>"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping and returns",
+            "content": "<p>Dispatched in 1 to 2 business days.<br/>$8 shipping, free over $100.<br/>3 to 5 business days in the US.<br/>30 days to return, unworn with tags.<br/>Sale items are final sale.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variants",
+        "quantity",
+        "buy",
+        "description",
+        "materials",
+        "fit",
+        "shipping",
+        "share"
+      ],
+      "settings": {
+        "gallery_layout": "grid",
+        "color_scheme": "1"
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Wear it with",
+        "products_to_show": 4,
+        "columns": 4,
+        "color_scheme": "1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

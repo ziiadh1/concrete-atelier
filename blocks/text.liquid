@@ -1,0 +1,10 @@
+<div class="rte lead" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+{% schema %}
+{
+  "name": "Text",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Cut in small runs, built to be worn hard.</p>" }
+  ]
+}
+{% endschema %}

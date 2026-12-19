@@ -1,0 +1,16 @@
+<div class="section scheme-1">
+  <div class="container container--narrow">
+    <h1>{{ 'customer.activate.title' | t }}</h1>
+    {%- form 'activate_customer_password', class: 'stack' -%}
+      {%- if form.errors -%}
+        <p class="field__error" role="alert">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <label class="field__label" for="ActivatePassword">{{ 'customer.login.password' | t }}</label>
+      <input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required>
+      <label class="field__label" for="ActivatePasswordConfirm">{{ 'customer.activate.confirm' | t }}</label>
+      <input id="ActivatePasswordConfirm" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+      <button type="submit" class="button button--full">{{ 'customer.activate.submit' | t }}</button>
+      <button type="submit" name="decline" class="button button--secondary button--full">{{ 'customer.activate.decline' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>

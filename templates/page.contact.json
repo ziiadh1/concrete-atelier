@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "contact-form", "settings": { "heading": "Talk to the studio", "color_scheme": "1" } }
+  },
+  "order": ["main"]
+}

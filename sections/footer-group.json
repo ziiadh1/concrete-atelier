@@ -1,0 +1,30 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": { "heading": "Shop", "menu": "footer" }
+        },
+        "text-1": {
+          "type": "text",
+          "settings": { "heading": "Studio", "text": "<p>Made in small runs.</p>" }
+        },
+        "newsletter-1": {
+          "type": "newsletter",
+          "settings": { "heading": "First look", "text": "<p>One email per drop. Nothing else.</p>" }
+        },
+        "social-1": {
+          "type": "social",
+          "settings": { "heading": "Elsewhere" }
+        }
+      },
+      "block_order": ["menu-1", "text-1", "newsletter-1", "social-1"],
+      "settings": { "color_scheme": "2", "show_payment_icons": true, "show_localization": true }
+    }
+  },
+  "order": ["footer"]
+}

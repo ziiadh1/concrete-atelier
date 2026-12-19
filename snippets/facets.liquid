@@ -1,0 +1,90 @@
+{%- liquid
+  assign results = results | default: collection
+  assign active_count = 0
+  for filter in results.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+{%- if results.filters.size > 0 -%}
+  <div class="facets">
+    {%- if active_count > 0 -%}
+      <div class="active-facets">
+        {%- for filter in results.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="active-facets__chip" href="{{ value.url_to_remove }}">
+              {{ filter.label | escape }}: {{ value.label | escape }}
+              {% render 'icon', name: 'close', size: 12 %}
+            </a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <a class="active-facets__chip" href="{{ filter.url_to_remove }}">
+                {{ filter.min_value.value | default: 0 | money }} &ndash; {{ filter.max_value.value | default: filter.range_max | money }}
+                {% render 'icon', name: 'close', size: 12 %}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="active-facets__chip" href="{{ results.url }}">{{ 'collections.filters.clear' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- for filter in results.filters -%}
+      <details class="facets__group" {% if filter.active_values.size > 0 %}open{% endif %}>
+        <summary class="facets__summary">{{ filter.label | escape }}</summary>
+        <div class="facets__list">
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              {%- for value in filter.values -%}
+                <label class="facets__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                  >
+                  {%- if value.swatch -%}
+                    <span class="facets__swatch" style="background: {{ value.swatch.color | default: '#ddd' }};"></span>
+                  {%- endif -%}
+                  <span>{{ value.label | escape }}</span>
+                  <span class="facets__count">{{ value.count }}</span>
+                </label>
+              {%- endfor -%}
+            {%- when 'price_range' -%}
+              {%- assign max_money = filter.range_max | money_without_currency | replace: ',', '' -%}
+              <div class="cluster">
+                <label class="small" for="Filter-{{ filter.label | handle }}-min">{{ 'collections.filters.from' | t }}</label>
+                <input
+                  id="Filter-{{ filter.label | handle }}-min"
+                  type="number"
+                  name="{{ filter.min_value.param_name }}"
+                  value="{{ filter.min_value.value }}"
+                  min="0"
+                  max="{{ max_money }}"
+                  placeholder="0"
+                  inputmode="numeric"
+                >
+                <label class="small" for="Filter-{{ filter.label | handle }}-max">{{ 'collections.filters.to' | t }}</label>
+                <input
+                  id="Filter-{{ filter.label | handle }}-max"
+                  type="number"
+                  name="{{ filter.max_value.param_name }}"
+                  value="{{ filter.max_value.value }}"
+                  min="0"
+                  max="{{ max_money }}"
+                  placeholder="{{ max_money }}"
+                  inputmode="numeric"
+                >
+              </div>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

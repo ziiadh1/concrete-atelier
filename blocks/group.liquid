@@ -1,0 +1,13 @@
+<div class="stack" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": false }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-blog", "settings": { "show_excerpt": true, "posts_per_page": 9, "color_scheme": "1" } }
+  },
+  "order": ["main"]
+}

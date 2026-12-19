@@ -1,0 +1,90 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <div class="section scheme-{{ section.settings.color_scheme }}">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <h1>{{ collection.title | escape }}</h1>
+          {%- if collection.description != blank -%}
+            <div class="rte">{{ collection.description }}</div>
+          {%- endif -%}
+        </div>
+        {%- if collection.image -%}
+          <div class="rte-media" style="max-width: 18rem;">
+            {{
+              collection.image
+              | image_url: width: 600
+              | image_tag: widths: '300,600', sizes: '18rem', loading: 'lazy', alt: collection.title
+            }}
+          </div>
+        {%- endif -%}
+      </header>
+
+      {%- if collection.products.size == 0 -%}
+        <div class="empty-state">
+          <p class="h3">{{ 'collections.empty' | t }}</p>
+          <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.continue' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="collection-toolbar">
+            <p class="collection-toolbar__count" role="status" aria-live="polite">{{ 'collections.count' | t: count: collection.products_count }}</p>
+            <div class="collection-toolbar__sort">
+              <label for="SortBy">{{ 'collections.sort.label' | t }}</label>
+              <div class="select-wrap">
+                <select id="SortBy" name="sort_by" form="FacetsForm">
+                  {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            </div>
+          </div>
+
+        <div class="collection-layout collection-layout--sidebar">
+            <aside aria-label="{{ 'collections.filters.title' | t }}">
+              <p class="eyebrow">{{ 'collections.filters.title' | t }}</p>
+              <form id="FacetsForm" data-facets-form>
+                {% render 'facets', results: collection %}
+                <noscript>
+                  <button type="submit" class="button button--full" style="margin-block-start:1rem;">Apply filters</button>
+                </noscript>
+              </form>
+            </aside>
+
+            <div>
+              <div class="grid grid--products" style="--columns: {{ section.settings.columns }};">
+                {%- for product in collection.products -%}
+                  <div {% if settings.enable_animations %}class="reveal"{% endif %}>
+                    {% render 'product-card', product: product, quick_add: true %}
+                  </div>
+                {%- endfor -%}
+              </div>
+              {% render 'pagination', paginate: paginate %}
+            </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "main-collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

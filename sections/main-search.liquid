@@ -1,0 +1,75 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <h1>{{ 'general.search.title' | t }}</h1>
+    {%- if search.performed == false -%}
+      <div class="stack" style="max-width:32rem;">
+        {% render 'predictive-search-form' %}
+      </div>
+    {%- else -%}
+      <p class="small">{{ 'general.search.results_for' | t: terms: search.terms, count: search.results_count }}</p>
+      {%- paginate search.results by 24 -%}
+        {%- if search.results_count == 0 -%}
+          <div class="empty-state">
+            <p class="h3">{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+            <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.continue' | t }}</a>
+          </div>
+        {%- else -%}
+          <div class="collection-layout collection-layout--sidebar">
+            <aside aria-label="{{ 'collections.filters.title' | t }}">
+              <p class="eyebrow">{{ 'collections.filters.title' | t }}</p>
+              <form data-facets-form>
+                <input type="hidden" name="q" value="{{ search.terms | escape }}">
+                <input type="hidden" name="options[prefix]" value="last">
+                {% render 'facets', results: search %}
+              </form>
+            </aside>
+            <div>
+              <div class="grid grid--products" style="--columns: {{ section.settings.columns }};">
+                {%- for item in search.results -%}
+                  <div {% if settings.enable_animations %}class="reveal"{% endif %}>
+                    {%- case item.object_type -%}
+                      {%- when 'product' -%}
+                        {% render 'product-card', product: item %}
+                      {%- when 'article' -%}
+                        <article class="product-card">
+                          <p class="product-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></p>
+                          <p class="small" style="opacity:.7;">{{ 'general.search.articles' | t }}</p>
+                        </article>
+                      {%- when 'page' -%}
+                        <article class="product-card">
+                          <p class="product-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></p>
+                          <p class="small" style="opacity:.7;">{{ 'general.search.pages' | t }}</p>
+                        </article>
+                    {%- endcase -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+              {% render 'pagination', paginate: paginate %}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "section",
+  "class": "main-search",
+  "settings": [
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}

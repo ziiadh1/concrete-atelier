@@ -1,0 +1,31 @@
+{%- liquid
+  assign limit = settings.predictive_search_limit | default: 4
+  assign resources = 'product'
+  if settings.predictive_search_show_pages
+    assign resources = 'product,page,article'
+  endif
+-%}
+<predictive-search
+  class="predictive-search"
+  data-endpoint="{{ routes.predictive_search_url }}"
+  data-limit="{{ limit }}"
+  data-resources="{{ resources }}"
+>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="stack">
+    <label class="field__label" for="SearchDrawerInput">{{ 'general.search.label' | t }}</label>
+    <input
+      id="SearchDrawerInput"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'general.search.placeholder' | t }}"
+      autocomplete="off"
+      spellcheck="false"
+      aria-describedby="SearchDrawerHint"
+    >
+    <input type="hidden" name="options[prefix]" value="last">
+    <span id="SearchDrawerHint" class="visually-hidden">{{ 'general.search.hint' | t }}</span>
+    <button type="submit" class="button">{{ 'general.search.search' | t }}</button>
+  </form>
+  <div class="predictive-search__results" data-predictive-results hidden></div>
+</predictive-search>

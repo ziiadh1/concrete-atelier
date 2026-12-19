@@ -1,0 +1,28 @@
+{%- liquid
+  assign target = variant | default: product
+  assign compare_at = target.compare_at_price
+  assign price = target.price
+  assign on_sale = false
+  if compare_at > price
+    assign on_sale = true
+  endif
+  assign available = target.available
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless available %} price--sold-out{% endunless %}" data-price>
+  {%- if variant == blank and product and product.price_varies -%}
+    {%- assign price_money = price | money -%}
+    <span class="price__amount">{{ 'products.price.from' | t: price: price_money }}</span>
+  {%- else -%}
+    <span class="price__amount">{{ price | money }}</span>
+  {%- endif -%}
+  {%- if on_sale -%}
+    <s class="price__compare">{{ compare_at | money }}</s>
+    <span class="visually-hidden">{{ 'products.price.regular' | t }}</span>
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <span class="price__unit">
+      {{ target.unit_price | money }}
+      / {{ target.unit_price_measurement.reference_value }}{{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>

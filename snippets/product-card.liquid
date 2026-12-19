@@ -1,0 +1,96 @@
+{%- liquid
+  assign quick_add = quick_add | default: false
+  assign media = product.featured_media
+  assign second_media = product.media[1]
+  assign badge = product.metafields.custom.badge.value | default: product.metafields.custom.badge
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<div class="product-card{% if settings.card_text_alignment == 'center' %} product-card--center{% endif %} ratio-{{ settings.card_image_ratio }}">
+  <a class="product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {%- if media -%}
+      {{
+        media
+        | image_url: width: 900
+        | image_tag:
+          widths: '240,360,480,640,900',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          loading: 'lazy',
+          class: 'product-card__image',
+          alt: media.alt | default: product.title
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    {%- if settings.card_show_second_image and second_media -%}
+      {{
+        second_media
+        | image_url: width: 900
+        | image_tag:
+          widths: '240,360,480,640,900',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          loading: 'lazy',
+          class: 'product-card__image product-card__image--secondary',
+          alt: second_media.alt | default: product.title
+      }}
+    {%- endif -%}
+    <div class="product-card__badges">
+      {%- if badge != blank -%}
+        <span class="badge badge--metafield">{{ badge | escape }}</span>
+      {%- endif -%}
+      {%- if product.available == false -%}
+        <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="product-card__body">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
+    <p class="product-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></p>
+    {% render 'price', product: product %}
+
+    {%- if settings.card_show_swatches -%}
+      {%- assign swatch_option = product.options_with_values | where: 'name', 'Color' | first -%}
+      {%- if swatch_option == blank -%}
+        {%- assign swatch_option = product.options_with_values | where: 'name', 'Colour' | first -%}
+      {%- endif -%}
+      {%- if swatch_option and product.options_with_values.first.name == swatch_option.name -%}
+        {%- assign shown = 0 -%}
+        <div class="product-card__swatches" aria-hidden="true">
+          {%- for value in swatch_option.values -%}
+            {%- if shown < 5 -%}
+              {%- assign variant_match = product.variants | where: 'option1', value | first -%}
+              {%- if variant_match.featured_image -%}
+                <span class="product-card__swatch" style="background-image:url({{ variant_match.featured_image | image_url: width: 40 }})"></span>
+                {%- assign shown = shown | plus: 1 -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if quick_add and settings.card_quick_add and product.available -%}
+      {%- if product.has_only_default_variant -%}
+        <form class="product-card__quick-add" data-quick-add data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-product-url="{{ product.url }}">
+          <button type="submit" class="button button--secondary button--full">
+            {{ 'products.product.quick_add' | t }}
+          </button>
+        </form>
+      {%- else -%}
+        <div class="product-card__quick-add" data-quick-add-wrap>
+          <a class="button button--secondary button--full" href="{{ product.url }}" data-quick-add-open>
+            {{ 'products.product.choose_options' | t }}
+          </a>
+          <script type="application/json" data-quick-add-variants>{{ product.variants | json }}</script>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>

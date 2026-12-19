@@ -1,0 +1,31 @@
+<div class="section scheme-{{ section.settings.color_scheme }}">
+  <div class="container container--narrow empty-state">
+    <p class="error-code">404</p>
+    <h1 class="h3">{{ 'general.404.title' | t }}</h1>
+    <p>{{ 'general.404.subtext' | t }}</p>
+    <div class="cluster">
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.404.cta' | t }}</a>
+      <a class="button button--secondary" href="{{ routes.search_url }}">{{ 'general.search.search' | t }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "class": "main-404",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "1", "label": "Paper" },
+        { "value": "2", "label": "Ink" }
+      ],
+      "default": "1"
+    }
+  ]
+}
+{% endschema %}
